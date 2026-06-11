@@ -31,11 +31,11 @@ do
 {
     System.out.println("Sistema para gestionar productos");
     System.out.println("1. Agregar producto");
-    System.out.println("2. Mostrar productos");
+System.out.println("2. Mostrar productos");
     System.out.println("3. Eliminar producto");
-    System.out.println("4. Actualizar producto");
+  System.out.println("4. Actualizar producto");
     System.out.println("5. Mostrar estadisticas");
-    System.out.println("6. Salir");
+  System.out.println("6. Salir");
     System.out.print("Seleccione una opcion del 1 al 6: ");
 
     opcion = scan.nextInt();
@@ -45,33 +45,33 @@ do
     case 1:
         scan.nextLine();
 
-    System.out.print("Codigo: ");
+System.out.print("Codigo: ");
     codigo = scan.nextLine();
 
-    System.out.print("Nombre: ");
+  System.out.print("Nombre: ");
     nombre = scan.nextLine();
 
     System.out.print("Categoria: ");
     categoria = scan.nextLine();
 
-    System.out.print("Precio: ");
+  System.out.print("Precio: ");
     precio = scan.nextDouble();
 
-    System.out.print("Cantidad: ");
+   System.out.print("Cantidad: ");
     cantidad = scan.nextInt();
 
     Producto producto = new Producto(
            codigo,
         nombre,
            categoria,
-            precio,
+      precio,
           cantidad);
 
     gestion.agregarProducto(producto);
 
     System.out.println("Producto agregado correctamente");
 
-    break;
+ break;
 
     case 2:
         gestion.mostrarProductos();
@@ -86,9 +86,9 @@ do
 
     gestion.eliminarProducto(codigo);
 
-    break;
+ break;
 
-    case 4:
+ case 4:
         scan.nextLine();
 
     System.out.print("Codigo del producto: ");
@@ -97,46 +97,46 @@ do
     System.out.print("Nuevo nombre: ");
     nombre = scan.nextLine();
 
-    System.out.print("Nueva categoria: ");
+System.out.print("Nueva categoria: ");
     categoria = scan.nextLine();
 
-    System.out.print("Nuevo precio: ");
+System.out.print("Nuevo precio: ");
     precio = scan.nextDouble();
 
     System.out.print("Nueva cantidad: ");
     cantidad = scan.nextInt();
 
     gestion.actualizarProducto(
-            codigo,
+      codigo,
             nombre,
-            categoria,
-            precio,
+ categoria,
+        precio,
             cantidad);
 
-    break;
+break;
 
-    case 5:
+  case 5:
         System.out.println("Total de productos: "
             + gestion.contarProductos());
 
     System.out.println("Valor total del inventario: "
-            + gestion.valorInventario());
+       + gestion.valorInventario());
 
     Producto caro = gestion.productoMasCaro();
 
     if(caro != null)
     {
-        System.out.println("Producto mas caro: "
+ System.out.println("Producto mas caro: "
                 + caro.getNombre()
                 + " - L. "
                 + caro.getPrecio());
     }
 
-    Producto barato = gestion.productoMasBarato();
+ Producto barato = gestion.productoMasBarato();
 
     if(barato != null)
     {
-        System.out.println("Producto mas barato: "
+    System.out.println("Producto mas barato: "
                 + barato.getNombre()
                 + " - L. "
                 + barato.getPrecio());
@@ -144,7 +144,7 @@ do
 
     break;
 
-    case 6:
+ case 6:
     System.out.println("Saliendo...");
    break;
 
